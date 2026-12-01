@@ -186,5 +186,6 @@
     };
   }
 
+  SITUATIONS.forEach(s => MES.preparer(s));
   accueil();
 })();

@@ -33,8 +33,11 @@ Scene.prototype.reset = function () {
     });
     i++;
   }));
-  const p = d.prof;
+  const p = d.prof || { x: 38, y: 24, f: 'front' };
   this.P = { x: p.x, y: p.y, f: p.f || 'back', sk: '#e8b98f', ha: '#3b2a20', sh: '#2f7f73', v: 1, w: 0, ang: 0, prof: 1 };
+  const vi = d.visiteur || { x: 60, y: 24, f: 'front' };
+  this.V = { x: vi.x, y: vi.y, f: vi.f || 'front', sk: '#c68642', ha: '#6b4226', sh: '#8f3f97', v: d.visiteur ? 1 : 0, w: 0, ang: 0, prof: 1 };
+  if (d.vide) this.S.forEach(s => { s.v = 0; });
   this.fx = {};
   this.ev = []; this.hooks = []; this.over = []; this.under = [];
   this.bubbles = []; this.layer.innerHTML = ''; this.F = {};
@@ -112,6 +115,7 @@ Scene.prototype.frame = function (now) {
   this.under.forEach(fn => fn(e, fr, this));
   const actors = this.S.filter(s => s.v);
   if (this.P.v) actors.push(this.P);
+  if (this.V.v) actors.push(this.V);
   actors.sort((a, b) => a.y - b.y).forEach(s => this.drawPerson(s, fr));
   this.over.forEach(fn => fn(e, fr, this));
 };
@@ -175,6 +179,25 @@ Scene.prototype.drawDecor = function (fr) {
     if (fx.led) r(92, 31, 1, 1, fr ? '#ff9a2e' : '#6d6d6a');
     this.desks.forEach(([x, y]) => { r(x, y, 32, 7, '#9b7650'); r(x, y, 32, 2, '#b38e66'); });
   }
+  if (this.decor === 'cuisine') {
+    r(8, 3, 50, 16, '#9a9a94'); r(9, 4, 48, 14, '#f4f4ef');
+    r(66, 6, 50, 12, '#b9c2c8'); for (let k = 0; k < 5; k++) r(70 + k * 9, 8, 6, 6, '#7d8a92');
+    this.desks.forEach(([x, y]) => {
+      r(x, y, 32, 7, '#a7b0b6'); r(x, y, 32, 2, '#d2d8dc');
+      r(x + 4, y + 1, 5, 3, '#ffffff'); r(x + 5, y + 2, 3, 1, '#e24b4a');
+      r(x + 21, y + 1, 5, 3, '#ffffff'); r(x + 22, y + 2, 3, 1, '#f0b429');
+    });
+  }
+  if (this.decor === 'salon') {
+    for (let k = 0; k < 6; k++) { r(10 + k * 18, 3, 12, 15, '#8a6b45'); r(11 + k * 18, 4, 10, 13, '#cfe7f2'); }
+    this.desks.forEach(([x, y]) => {
+      [4, 20].forEach(o => { r(x + o, y - 1, 8, 5, '#2b2b2b'); r(x + o + 2, y - 5, 4, 4, '#e0ac69'); r(x + o + 2, y - 6, 4, 2, '#6b4226'); });
+      r(x, y + 3, 32, 3, '#d9cfc4');
+    });
+  }
+  if (fx.voisin) {
+    for (let k = 0; k < 3; k++) { const o = (k * 4 + (fr ? 2 : 0)); r(145 - o, 30 + k * 6, 2, 3, '#e24b4a'); }
+  }
   // Feuilles sur les tables
   this.S.forEach(s => { if (s.paper && s.v) { r(s.x + 1, s.deskY + 2, 6, 4, '#ffffff'); r(s.x + 2, s.deskY + 3, 4, 1, '#9aa'); } });
 };
@@ -201,6 +224,8 @@ Scene.prototype.drawPerson = function (s, fr) {
     else r(x + 3, hy + 5, 2, 1, '#7a4a3a');
   }
   if (s.hand) { r(x + 7, hy - 5, 1, 6, s.sk); r(x + 7, hy - 6, 2, 2, s.sk); }
+  if (s.sl) { r(x, hy + 3, 8, 3, s.ha); if (fr) { r(x + 8, hy - 4, 3, 1, '#ffffff'); r(x + 9, hy - 3, 1, 1, '#ffffff'); r(x + 8, hy - 2, 3, 1, '#ffffff'); } }
+  if (s.q && fr) { r(x + 2, hy - 10, 4, 1, '#378add'); r(x + 5, hy - 9, 1, 2, '#378add'); r(x + 3, hy - 7, 2, 1, '#378add'); r(x + 3, hy - 5, 2, 1, '#378add'); }
   if (s.phone) r(x + 8, y + 7, 2, 3, fr ? '#9ff0ff' : '#5fd0ff');
   if (s.ang && fr) {
     r(x + 8, hy - 2, 1, 2, '#e24b4a'); r(x + 9, hy - 3, 2, 1, '#e24b4a');
