@@ -204,6 +204,13 @@ Scene.prototype.drawDecor = function (fr) {
 
 Scene.prototype.drawPerson = function (s, fr) {
   const r = this.r.bind(this);
+  if (s.couche) {
+    // Élève allongé au sol
+    const x = s.x - 4, y = s.y + 10;
+    r(x, y, 12, 5, s.sh); r(x + 12, y, 5, 5, s.sk); r(x + 15, y, 2, 5, s.ha); r(x - 4, y + 1, 4, 3, '#2c2c3a');
+    if (s.m && fr) { r(x + 6, y - 8, 2, 4, '#f0b429'); r(x + 6, y - 3, 2, 1, '#f0b429'); }
+    return;
+  }
   const x = s.x, y = s.y - (s.st ? 3 : 0);
   if (s.prof) {
     r(x + 1, y + 12, 2, 4, '#2c2c3a'); r(x + 5, y + 12, 2, 4, '#2c2c3a');

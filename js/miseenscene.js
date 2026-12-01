@@ -59,6 +59,16 @@ const MES = (() => {
       case 'retard':
         groupe(scn).forEach(i => { sc.S[i].v = 0; });
         break;
+      case 'alarme':
+        sc.overlay((e, fr, s) => { if (s.fx.alarme && fr) { s.x.fillStyle = 'rgba(226,75,74,0.18)'; s.x.fillRect(0, 0, 160, 100); } });
+        sc.fx.alarme = 1;
+        break;
+      case 'confinement':
+        sc.overlay((e, fr, s) => { if (s.fx.sombre) { s.x.fillStyle = 'rgba(20,20,40,0.45)'; s.x.fillRect(0, 0, 160, 100); } });
+        break;
+      case 'malaise':
+        if (c) { c.couche = 1; c.y = c.deskY + 14; }
+        break;
     }
     groupe(scn).forEach(i => { if (scn.type !== 'confusion' && scn.type !== 'retard') sc.S[i].m = 1; });
   }
@@ -68,6 +78,8 @@ const MES = (() => {
     poser(sc, scn);
     sc.ambiance(scn.ambiance || 'bavardage', 0);
     if (scn.type === 'conflit') sc.at(300, () => Audio8.play('scrape'));
+    if (scn.type === 'alarme') sc.at(scn.tAlarme || 300, () => { if (typeof Ambiance !== 'undefined') Ambiance.alarme(true); });
+    if (scn.type === 'confinement') { [300, 900, 1500].forEach(t => sc.at(t, () => Audio8.play('ring'))); }
     if (scn.type === 'retard') {
       groupe(scn).forEach((i, n) => {
         const s = sc.S[i], x0 = s.x, y0 = s.y, t = 700 + n * 1500;
@@ -87,6 +99,16 @@ const MES = (() => {
     dire(sc, scn, 'prof', rep.p, 200);
     const c = sc.S[scn.cible], c2 = sc.S[scn.cible2];
     const tReac = 400 + (rep.p ? rep.p.length * 45 : 0) + 500;
+    if (scn.type === 'alarme' && typeof Ambiance !== 'undefined') Ambiance.alarme(true);
+    if (v === 'pertinent' && scn.evacuer) {
+      sc.S.forEach((s, i) => { if (s.v) sc.walk(s, [[s.x, 92], [140, 92], [140, 34]], tReac + i * 120, 34, { vanish: true }); });
+      sc.walk(sc.P, [[sc.P.x, 92], [140, 92], [140, 34]], tReac + 1800, 34, { vanish: true });
+      sc.during(tReac, tReac + 8000, e => sc.once('st' + Math.floor(e / 350), () => Audio8.play('step')));
+    }
+    if (v === 'pertinent' && scn.type === 'confinement') {
+      sc.at(tReac - 300, () => { sc.fx.sombre = 1; Audio8.play('door'); });
+      sc.S.forEach((s, i) => { if (s.v) sc.walk(s, [[8 + (i % 6) * 9, 84 + Math.floor(i / 6) * 6]], tReac + i * 80, 40); });
+    }
 
     if (v === 'pertinent') {
       sc.at(tReac - 200, () => {
