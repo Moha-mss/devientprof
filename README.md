@@ -1,0 +1,32 @@
+# En situation
+
+Site d'entraînement pour les enseignants : on lit une situation de classe, on la voit en pixel art animé, on choisit sa réaction, puis la scène joue la conséquence et une correction détaillée s'affiche (valeurs en jeu, cadre réglementaire, actions immédiates et à moyen terme, acteurs, prévention).
+
+Les situations s'inspirent des mises en situation de l'épreuve d'entretien des concours enseignants (rapports de jury) et de cas créés pour couvrir le quotidien de la classe (sécurité, santé, imprévus).
+
+## Lancer le site
+
+Aucune installation : ouvrir `index.html` dans un navigateur, ou publier le dépôt avec GitHub Pages (Settings > Pages > Deploy from a branch > `main` / racine).
+
+## Organisation
+
+```
+index.html          page unique
+css/style.css       styles
+js/audio.js         sons 8 bits générés en code (Web Audio API)
+js/engine.js        moteur de scène pixel art (décors, personnages, bulles, minuterie)
+js/situations.js    catégories et banque de situations
+js/app.js           écrans : accueil, situation, progression
+```
+
+## Ajouter une situation
+
+Ajouter un objet dans `SITUATIONS` (fichier `js/situations.js`) avec :
+
+- `id`, `cat` (identifiant de catégorie), `titre`, `tags`, `source`, `texte`
+- `choix` : 4 réponses avec un verdict (`pertinent`, `acceptable`, `eviter`) et un retour court
+- `grille` : valeurs, cadre, immédiat, moyen terme, acteurs, prévention
+- `scene` : décor (`salle_info`, `salle_classe`) et position du professeur
+- `intro(sc)` et `issues.A(sc)` à `issues.D(sc)` : le script de la scène et de chaque conséquence
+
+La progression est enregistrée dans le navigateur (localStorage), sans compte.
