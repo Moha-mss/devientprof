@@ -36,7 +36,7 @@ const SITUATIONS = [
     ],
     grille: {
       valeurs: "Respect d'autrui, autorité légitime du professeur, droit de tous les élèves à apprendre dans le calme.",
-      cadre: "Règlement intérieur ; circulaire du 27 mai 2014 sur les punitions et sanctions (distinction entre note et comportement) ; article R421-10 du Code de l'éducation (procédure disciplinaire obligatoire en cas de violence verbale envers un personnel) ; protection fonctionnelle de l'agent.",
+      cadre: "Règlement intérieur ; circulaire du 27 mai 2014 sur les punitions et sanctions (distinction entre note et comportement) ; article R421-10 du Code de l'éducation (procédure disciplinaire obligatoire en cas de violence verbale envers un personnel) ; protection fonctionnelle accordée d'office, même sans demande (plan pour la tranquillité scolaire, note de service du 4 décembre 2024).",
       immediat: "Calme, mise à distance de l'élève, reprise du cours.",
       moyen: "Rapport d'incident le jour même, entretien à froid avec l'élève en présence du CPE ou du professeur principal, information de la famille.",
       acteurs: "CPE, chef d'établissement, professeur principal, famille.",
@@ -114,11 +114,11 @@ const SITUATIONS = [
       { k: 'C', t: "Tu appelles le service informatique et, en attendant, tu lances un rappel oral de la séance précédente.", v: 'acceptable',
         fb: "Prévenir est utile et le rappel oral occupe la classe. Mais si la panne dure, il faut basculer vers un vrai plan B au lieu d'attendre la réparation." },
       { k: 'D', t: 'Tu demandes aux élèves de sortir leur téléphone pour regarder les vidéos du cours sur leur écran.', v: 'eviter',
-        fb: "Tous les élèves n'ont pas de téléphone, de batterie ou de forfait, l'usage du téléphone en classe dépend du règlement intérieur, et c'est la porte ouverte à la distraction." }
+        fb: "Depuis la rentrée 2026, l'utilisation du téléphone par les élèves est interdite par principe au lycée, comme au collège ; seules les dérogations prévues par le règlement intérieur sont possibles. Et tous les élèves n'ont pas de batterie ni de forfait." }
     ],
     grille: {
       valeurs: "Égalité d'accès aux apprentissages, continuité du service public d'éducation.",
-      cadre: "Référentiel des compétences des métiers du professorat (arrêté du 1er juillet 2013), notamment construire et animer des situations d'enseignement et organiser un mode de fonctionnement du groupe favorisant l'apprentissage ; règlement intérieur pour l'usage des téléphones.",
+      cadre: "Référentiel des compétences des métiers du professorat (arrêté du 1er juillet 2013), notamment construire et animer des situations d'enseignement et organiser un mode de fonctionnement du groupe favorisant l'apprentissage ; interdiction de l'utilisation du téléphone portable par les élèves, étendue au lycée à la rentrée 2026 (circulaire du 2 juillet 2026), modalités fixées par le règlement intérieur.",
       immediat: "Annoncer calmement le changement et donner une tâche à toute la classe en moins d'une minute.",
       moyen: "Signaler la panne (service informatique, ENT, vie scolaire), passer les vidéos à la séance suivante ou les déposer sur l'ENT.",
       acteurs: 'Référent ou service numérique, vie scolaire, collègues (salle disponible).',
