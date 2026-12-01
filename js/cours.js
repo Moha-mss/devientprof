@@ -74,6 +74,20 @@ const COURS = [
         'Familles, agents de la collectivité (accueil, entretien, restauration), entreprises et tuteurs, associations, police ou gendarmerie, structures de soins.'
       ] }
     ],
+    tableau: {
+      titre: "Ce qui change selon l'établissement",
+      entetes: ['', 'Collège', 'Lycée général et techno', 'Lycée pro', 'EREA'],
+      lignes: [
+        ['Chef d\'établissement', 'Principal', 'Proviseur', 'Proviseur', 'Directeur'],
+        ['Adjoints', 'Principal adjoint ; directeur adjoint de SEGPA s\'il y a une SEGPA', 'Proviseur adjoint', 'Proviseur adjoint', 'Selon la taille de l\'établissement'],
+        ['DDFPT', 'Non', 'Oui, s\'il y a des formations technologiques', 'Oui', 'Selon les formations'],
+        ['Élèves élus', 'Délégués de classe ; souvent un CVC', 'Délégués de classe ; CVL', 'Délégués de classe ; CVL', 'Délégués de classe'],
+        ['Dispositifs fréquents', 'SEGPA, ULIS, UPE2A', 'ULIS, UPE2A', 'ULIS pro, UPE2A', 'Enseignement adapté, internat'],
+        ['Lien avec l\'entreprise', 'Stage d\'observation en 3e', 'Stage de seconde (modalités à vérifier chaque année)', 'PFMP, bureau des entreprises', 'Stages en entreprise'],
+        ['Collectivité', 'Département', 'Région', 'Région', 'Région']
+      ],
+      note: "Partout : professeurs, professeur principal, CPE, AED, infirmier, assistant social, psychologue de l'Éducation nationale, AESH. Médecin scolaire, assistant social et psychologue sont souvent partagés entre plusieurs établissements."
+    },
     textes: [['Référentiel des compétences professionnelles (2013)', 'https://www.devenirenseignant.gouv.fr/le-referentiel-de-competences-des-metiers-du-professorat-et-de-l-education-475']],
     liees: ['desaccord-cpe', 'premiere-seance-aesh', 'pleurs-recreation', 'malaise-faim']
   },

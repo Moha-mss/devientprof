@@ -49,7 +49,10 @@ body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.6 s
 .question { font-weight: 700; margin: 0 0 8px; }
 .choix { display: block; width: 100%; text-align: left; font: inherit; font-size: 15px; cursor: pointer; background: var(--carte); color: var(--encre); border: 2px solid var(--ligne); border-radius: 6px; padding: 10px 12px; margin: 0 0 8px; }
 .choix:hover { background: #eef8f3; }
-.choix.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.choix.sel-ok { border-color: #1d9e75; box-shadow: 0 0 0 2px #1d9e75; background: var(--ok-bg); }
+.choix.sel-mid { border-color: #e08a00; box-shadow: 0 0 0 2px #e08a00; background: var(--mid-bg); }
+.choix.sel-ko { border-color: #c0392b; box-shadow: 0 0 0 2px #c0392b; background: var(--ko-bg); }
+.choix.attendue { border: 2px dashed #1d9e75; }
 
 .chrono { font-family: var(--pixel); font-weight: 700; padding: 3px 8px; border: 2px solid var(--ligne); border-radius: 6px; background: var(--carte); }
 .chrono.urgent { background: var(--ko-bg); color: var(--ko); }
@@ -133,3 +136,47 @@ h2 { font-size: 18px; margin: 1.5rem 0 0.75rem; }
   .visuel { min-width: 540px; }
   .visuel-cadre::after { content: 'Fais glisser le schéma pour tout voir.'; display: block; font-size: 12px; color: var(--doux); }
 }
+
+/* Couleurs du choix selon le verdict */
+.choix.sel-ok { border-color: #1d9e75; box-shadow: 0 0 0 2px #1d9e75; background: var(--ok-bg); }
+.choix.sel-mid { border-color: #e08a00; box-shadow: 0 0 0 2px #e08a00; background: var(--mid-bg); }
+.choix.sel-ko { border-color: #c0392b; box-shadow: 0 0 0 2px #c0392b; background: var(--ko-bg); }
+.choix.attendue { border: 2px dashed #1d9e75; }
+
+/* Accueil : terrain, modes, confort */
+.terrain, .confort { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 1rem; font-size: 14px; color: var(--doux); }
+.confort { margin-top: 1.25rem; }
+.opt { font: inherit; font-size: 13px; cursor: pointer; background: var(--carte); color: var(--doux); border: 2px dashed var(--ligne); border-radius: 999px; padding: 2px 12px; }
+.opt.on { background: var(--ok-bg); color: var(--ok); border-style: solid; }
+.carte-pour { color: var(--accent-fonce); }
+.chrono-opt { margin-bottom: 1rem; }
+
+/* Dialogue écrit et sous-titres */
+.dialogue { background: var(--carte); border: 2px solid var(--ligne); border-radius: 8px; padding: 10px 14px; margin: 0 0 10px; }
+.dialogue p { margin: 0 0 4px; font-size: 15px; }
+.sst { min-height: 1.4em; margin: -4px 0 8px; font-family: var(--pixel); font-size: 13px; color: var(--doux); opacity: 0; transition: opacity 0.3s; }
+.sst.visible { opacity: 1; }
+
+/* Étape suivante */
+.etape { margin-top: 14px; border-top: 2px dashed var(--ligne); padding-top: 12px; }
+.etape-titre { font-family: var(--pixel); font-weight: 700; margin: 0; }
+
+/* Questions flash et mode oral */
+.flash-carte { background: var(--carte); border: 2px solid var(--ligne); border-radius: 8px; box-shadow: 4px 4px 0 var(--ligne); padding: 1rem 1.25rem; }
+.flash-q { font-family: var(--pixel); font-weight: 700; margin: 0; color: var(--accent-fonce); }
+.oral-zone { width: 100%; font: inherit; font-size: 15px; border: 2px solid var(--ligne); border-radius: 6px; padding: 8px 10px; background: var(--carte); margin-bottom: 10px; }
+.coche { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin-bottom: 8px; cursor: pointer; }
+.coche input { margin-top: 4px; }
+.oral-score { font-family: var(--pixel); font-size: 22px; font-weight: 700; margin: 6px 0 10px !important; }
+
+/* Tableau des fiches */
+.tableau-cadre { overflow-x: auto; margin: 0 0 6px; }
+.tableau { border-collapse: collapse; font-size: 13px; min-width: 520px; width: 100%; }
+.tableau th, .tableau td { border: 1.5px solid var(--ligne); padding: 5px 7px; text-align: left; vertical-align: top; }
+.tableau thead th { background: #e1f5ee; }
+.tableau tbody th { background: #f3eee3; font-weight: 600; }
+
+/* Texte plus grand */
+body.grand-texte { font-size: 18px; }
+body.grand-texte .choix, body.grand-texte .texte, body.grand-texte .liste li { font-size: 18px; }
+body.grand-texte .bub { font-size: 14px; }

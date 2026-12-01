@@ -141,6 +141,7 @@ const MES = (() => {
   // Transforme une situation décrite par « scene.type » en situation jouable
   function preparer(sit) {
     const scn = sit.scene;
+    if (scn && scn.ambiances) sit.ambiances = Object.assign({}, scn.ambiances, sit.ambiances || {});
     if (!scn || !scn.type || sit.intro) return;
     sit.intro = function (sc) { intro(sit, sc); };
     sit.issues = {};
