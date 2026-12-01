@@ -16,7 +16,14 @@
   function nettoyer() {
     if (scene) { scene.stop(); scene = null; }
     if (timer) { clearInterval(timer); timer = null; }
-    Audio8.mur(0, 0.2);
+    Ambiance.finir();
+  }
+
+  // Lance l'intro ; une fois la scène posée, l'ambiance baisse un peu pendant la lecture
+  function jouerIntro(sit) {
+    Ambiance.lecture(false);
+    scene.play(sc => sit.intro(sc));
+    scene.at(4500, () => Ambiance.lecture(true));
   }
 
   function boutonSon() {
@@ -87,8 +94,8 @@
     document.getElementById('retour').onclick = accueil;
     scene = new Scene(document.getElementById('cv'), document.getElementById('bulles'));
     scene.load(sit);
-    scene.play(sc => sit.intro(sc));
-    document.getElementById('lancer').onclick = () => { Audio8.ensure(); scene.play(sc => sit.intro(sc)); };
+    jouerIntro(sit);
+    document.getElementById('lancer').onclick = () => { Audio8.ensure(); jouerIntro(sit); };
     app.querySelectorAll('.choix').forEach(b => b.onclick = () => repondre(sit, b.dataset.k));
 
     if (chronoOn()) {
@@ -97,6 +104,7 @@
       aff.hidden = false; aff.textContent = reste + ' s';
       timer = setInterval(() => {
         reste--; aff.textContent = reste + ' s';
+        if (reste <= 15) Ambiance.setTension((15 - reste) / 15);
         if (reste <= 5) aff.classList.add('urgent');
         if (reste <= 0) { clearInterval(timer); timer = null; repondre(sit, null); }
       }, 1000);
@@ -109,7 +117,14 @@
     const meilleur = sit.choix.find(c => c.v === 'pertinent');
     const c = k ? sit.choix.find(x => x.k === k) : null;
     app.querySelectorAll('.choix').forEach(b => b.classList.toggle('sel', b.dataset.k === k));
-    if (c) scene.play(sc => sit.issues[k].call(sit, sc));
+    Ambiance.lecture(false);
+    Ambiance.setTension(0);
+    if (c) {
+      scene.play(sc => sit.issues[k].call(sit, sc));
+      scene.ambiance(ambianceApresChoix(sit, k), 600);
+    } else {
+      Ambiance.jouer('silence_tendu');
+    }
     const v = VERDICTS[c ? c.v : 'eviter'];
     if (scene) scene.at(2600, () => Audio8.play(v.son));
 

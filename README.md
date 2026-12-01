@@ -30,3 +30,12 @@ Ajouter un objet dans `SITUATIONS` (fichier `js/situations.js`) avec :
 - `intro(sc)` et `issues.A(sc)` à `issues.D(sc)` : le script de la scène et de chaque conséquence
 
 La progression est enregistrée dans le navigateur (localStorage), sans compte.
+
+## Son automatique
+
+L'utilisateur ne règle que le bouton son. Le reste est piloté par les situations (`js/ambiance.js`) :
+
+- Ambiances : `silence`, `chuchotement`, `calme`, `bavardage`, `agitation`, et l'enchaînement `silence_tendu` (silence net puis chuchotements). Dans un script de scène : `sc.ambiance('bavardage', 0)`.
+- Après un choix, l'ambiance suit le verdict : pertinent → calme, acceptable → bavardage, à éviter → agitation. Pour une autre réaction, ajouter à la situation `ambiances: { A: 'silence_tendu', ... }`.
+- L'ambiance baisse quand un personnage parle, et un peu pendant la lecture et le choix.
+- En mode chrono, la tension sonore monte pendant les 15 dernières secondes.

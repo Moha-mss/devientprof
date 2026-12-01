@@ -103,7 +103,7 @@
     Audio8.ensure();
     const k = b.dataset.s;
     if (k === 'intro') scene.play(sc => sit.intro(sc));
-    else scene.play(sc => sit.issues[k].call(sit, sc));
+    else { scene.play(sc => sit.issues[k].call(sit, sc)); scene.ambiance(ambianceApresChoix(sit, k), 600); }
   });
 }
 </script>

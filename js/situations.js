@@ -47,7 +47,8 @@ const SITUATIONS = [
     intro(sc) {
       this.base(sc);
       [3, 8, 10].forEach(i => sc.S[i].m = 1);
-      Audio8.mur(0.05);
+      sc.ambiance('bavardage', 0);
+      sc.ambiance('silence_tendu', 400);
       sc.at(150, () => Audio8.play('scrape'));
       sc.at(380, () => Audio8.play('sting'));
       sc.say(90, 70, 'Tu vas voir à la sortie.', 320, 500);
@@ -55,10 +56,9 @@ const SITUATIONS = [
     issues: {
       A(sc) {
         this.base(sc);
-        Audio8.mur(0.08);
         sc.say(104, 80, 'Tu me parles autrement !', 200, 200);
         sc.say(90, 70, 'Et alors ?!', 320, 1500);
-        sc.at(900, () => { Audio8.play('scrape'); Audio8.mur(0.22); });
+        sc.at(900, () => { Audio8.play('scrape'); });
         sc.during(900, 1e9, (e, fr) => sc.S.forEach((s, i) => { if (i !== 9) { s.st = 1; s.m = (i % 2 === fr) ? 1 : 0; } }));
         sc.during(900, 6000, e => sc.once('b' + Math.floor(e / 520), () => Audio8.play('thump')));
         sc.overlay((e, fr, s) => { if (e > 900 && fr) { s.x.fillStyle = 'rgba(226,75,74,0.16)'; s.x.fillRect(0, 0, 160, 100); } });
@@ -67,7 +67,6 @@ const SITUATIONS = [
         this.base(sc);
         const t = sc.S[9], d = sc.S[10];
         t.ang = 0; t.f = 'back';
-        Audio8.mur(0.02, 1);
         sc.fx.glow = 1;
         sc.say(104, 80, 'Tu sors avec Inès, on en reparle à froid.', 200, 200);
         const path = s => [[s.x, 84], [140, 84], [140, 32]];
@@ -79,11 +78,9 @@ const SITUATIONS = [
       C(sc) {
         this.base(sc);
         sc.S[9].ang = 0;
-        Audio8.mur(0.05);
         sc.say(104, 80, '...', 180, 200);
         sc.say(90, 70, 'Tranquille.', 320, 900);
         sc.at(1300, () => {
-          Audio8.mur(0.18);
           sc.say(38, 40, 'bla bla', 420, 1300);
           sc.say(122, 40, "hé, t'as vu ?", 380, 1700);
         });
@@ -91,12 +88,11 @@ const SITUATIONS = [
       D(sc) {
         this.base(sc);
         sc.S[9].st = 1;
-        Audio8.mur(0.06);
         sc.at(100, () => Audio8.play('chalk'));
         sc.underlay((e, fr, s) => { if (e > 100) { s.r(46, 5, 10, 2, '#ffffff'); s.r(46, 15, 10, 2, '#ffffff'); s.r(44, 7, 2, 8, '#ffffff'); s.r(56, 7, 2, 8, '#ffffff'); } });
         sc.say(104, 80, 'Zéro, et tu seras exclu !', 200, 700);
         sc.say(90, 70, "C'est injuste !", 340, 2000);
-        sc.at(900, () => { Audio8.mur(0.24); sc.S.forEach((s, i) => { if (i !== 9) s.m = 1; }); });
+        sc.at(900, () => { sc.S.forEach((s, i) => { if (i !== 9) s.m = 1; }); });
         sc.at(1800, () => Audio8.play('scrape'));
       }
     }
@@ -132,20 +128,19 @@ const SITUATIONS = [
     base(sc) { sc.fx.screen = 'nosignal'; sc.fx.led = 1; },
     intro(sc) {
       this.base(sc);
-      Audio8.mur(0.06);
+      sc.ambiance('bavardage', 0);
       [200, 450, 700].forEach(t => sc.at(t, () => Audio8.play('tap')));
       sc.say(42, 22, 'Bon... ça ne marche pas.', 200, 900);
-      sc.at(2000, () => { Audio8.mur(0.14); [1, 4, 6, 11].forEach(i => sc.S[i].m = 1); });
+      sc.ambiance('agitation', 2000);
+      sc.at(2000, () => { [1, 4, 6, 11].forEach(i => sc.S[i].m = 1); });
       sc.say(74, 72, 'Monsieur, on fait rien alors ?', 340, 2300);
     },
     issues: {
       A(sc) {
         this.base(sc);
-        Audio8.mur(0.08);
         sc.say(42, 22, 'Attendez, je vais y arriver...', 200, 300);
         sc.walk(sc.P, [[80, 26], [40, 24], [80, 26], [40, 24], [80, 26]], 600, 20);
         sc.during(600, 6000, e => sc.once('t' + Math.floor(e / 500), () => Audio8.play('tap')));
-        sc.at(1500, () => Audio8.mur(0.25));
         sc.during(1500, 1e9, (e, fr) => sc.S.forEach((s, i) => { s.st = (i % 3 === 0) ? 1 : 0; s.m = (i % 2 === fr) ? 1 : 0; }));
         sc.say(90, 48, "C'est long là !", 380, 2200);
         sc.overlay((e, fr, s) => {
@@ -157,28 +152,23 @@ const SITUATIONS = [
       },
       B(sc) {
         this.base(sc);
-        Audio8.mur(0.1);
         sc.say(42, 22, 'Changement de plan : on travaille sur le manuel.', 200, 200);
         [2000, 2600, 3200].forEach((t, i) => sc.at(t, () => { Audio8.play('marker'); sc.fx.wb = i + 1; }));
-        sc.at(2200, () => Audio8.mur(0.03, 0.6));
         sc.at(2400, () => { sc.fx.screen = 'off'; sc.fx.led = 0; sc.S.forEach(s => { s.paper = 1; s.m = 0; }); });
       },
       C(sc) {
         this.base(sc);
-        Audio8.mur(0.08);
         sc.at(300, () => Audio8.play('ring'));
         sc.say(42, 22, "J'appelle le service info. Rappelez-moi la séance d'hier.", 200, 400);
-        sc.at(2600, () => { Audio8.mur(0.05); [0, 5, 7].forEach(i => sc.S[i].hand = 1); });
-        sc.at(4200, () => { [0, 5, 7].forEach(i => sc.S[i].hand = 0); Audio8.mur(0.13); [2, 8].forEach(i => sc.S[i].m = 1); });
+        sc.at(2600, () => { [0, 5, 7].forEach(i => sc.S[i].hand = 1); });
+        sc.at(4200, () => { [0, 5, 7].forEach(i => sc.S[i].hand = 0); [2, 8].forEach(i => sc.S[i].m = 1); });
         sc.say(74, 72, 'Ça va durer longtemps ?', 340, 4400);
       },
       D(sc) {
         this.base(sc);
-        Audio8.mur(0.08);
         sc.say(42, 22, 'Sortez vos téléphones, regardez la vidéo.', 200, 200);
         const avec = [0, 2, 3, 5, 6, 9, 11];
         avec.forEach((i, n) => sc.at(1800 + n * 150, () => { sc.S[i].phone = 1; Audio8.play('notif'); }));
-        sc.at(2400, () => Audio8.mur(0.16));
         sc.say(114, 48, "J'ai plus de batterie !", 400, 2600);
         sc.say(74, 72, "J'ai pas de forfait...", 340, 3500);
       }

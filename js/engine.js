@@ -51,13 +51,19 @@ Scene.prototype.play = function (fn) {
   }
 };
 
-Scene.prototype.stop = function () { this.alive = false; this.layer.innerHTML = ''; };
+Scene.prototype.stop = function () {
+  this.alive = false; this.layer.innerHTML = '';
+  if (typeof Ambiance !== 'undefined') Ambiance.duck(false);
+};
 
 // Outils de script (tous les temps sont en ms depuis le début de la scène)
 Scene.prototype.at = function (ms, fn) { this.ev.push({ t: ms, fn: fn, done: 0 }); };
 Scene.prototype.during = function (a, b, fn) { this.hooks.push({ a: a, b: b, fn: fn }); };
 Scene.prototype.once = function (k, fn) { if (!this.F[k]) { this.F[k] = 1; fn(); } };
 Scene.prototype.overlay = function (fn) { this.over.push(fn); };
+Scene.prototype.ambiance = function (nom, atMs) {
+  this.at(atMs || 0, () => { if (typeof Ambiance !== 'undefined') Ambiance.jouer(nom); });
+};
 Scene.prototype.underlay = function (fn) { this.under.push(fn); };
 
 Scene.prototype.say = function (x, y, txt, pitch, atMs) {
@@ -111,9 +117,11 @@ Scene.prototype.frame = function (now) {
 };
 
 Scene.prototype.typeBubbles = function (now) {
-  let blipped = false;
+  let blipped = false, parle = false;
   this.bubbles.forEach(b => {
     const n = Math.min(b.txt.length, Math.floor((now - this.t0 - b.d) / 45));
+    // Un personnage « parle » pendant l'écriture de sa bulle et un court instant après
+    if (n > 0 && now - this.t0 - b.d < b.txt.length * 45 + 700) parle = true;
     if (n > 0 && n > b.n) {
       b.el.style.visibility = 'visible';
       b.el.textContent = b.txt.slice(0, n);
@@ -122,6 +130,7 @@ Scene.prototype.typeBubbles = function (now) {
       b.n = n;
     }
   });
+  if (typeof Ambiance !== 'undefined') Ambiance.duck(parle);
 };
 
 Scene.prototype.drawDecor = function (fr) {
