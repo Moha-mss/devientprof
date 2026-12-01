@@ -36,6 +36,7 @@ const MES = (() => {
   function poser(sc, scn) {
     const c = sc.S[scn.cible], c2 = sc.S[scn.cible2];
     if (scn.profTel) sc.P.phone = 1;
+    if (scn.seul) sc.S.forEach((s, i) => { if (i !== scn.cible && i !== scn.cible2) s.v = 0; });
     switch (scn.type) {
       case 'interpellation':
         if (c) { c.f = scn.seRetourne ? 'front' : c.f; c.ang = scn.colere ? 1 : 0; }
@@ -102,6 +103,7 @@ const MES = (() => {
       });
     } else {
       sc.at(tReac - 200, () => {
+        if (scn.seul) return;
         Audio8.play('scrape');
         [c, c2].forEach(s => { if (s && scn.type !== 'dormeur') s.ang = 1; });
       });
@@ -121,6 +123,8 @@ const MES = (() => {
     sit.intro = function (sc) { intro(sit, sc); };
     sit.issues = {};
     sit.choix.forEach(c => { sit.issues[c.k] = function (sc) { issue(sit, sc, c.k); }; });
+    if (scn.seul && !scn.ambianceFixe) scn.ambianceFixe = 'silence';
+    if (scn.seul) { scn.calmeSiEchec = true; scn.travail = false; }
     if (scn.vide || scn.ambianceFixe) {
       const a = scn.ambianceFixe || 'silence';
       sit.ambiances = sit.ambiances || {};
