@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test des ambiances sonores</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .bloc { margin: 0 0 1.5rem; }
+    .rangee { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn.actif { background: var(--accent); color: #fff; }
+    .btn[disabled] { opacity: 0.45; cursor: default; box-shadow: none; }
+    .curseur { display: grid; grid-template-columns: 110px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 14px; margin-bottom: 6px; }
+    .curseur input { width: 100%; accent-color: var(--accent); }
+    .etat { font-family: var(--pixel); font-size: 13px; color: var(--doux); }
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="haut">
+    <h1 class="logo">Test des ambiances</h1>
+    <div class="haut-actions"><a class="btn petit" href="index.html">Retour au site</a></div>
+  </header>
+  <p class="accroche">Clique sur une ambiance pour lancer le son (le navigateur exige un premier clic). Les passages de l'une à l'autre se font en fondu.</p>
+
+  <section class="bloc">
+    <h2>Ambiances</h2>
+    <div class="rangee" id="presets">
+      <button class="btn" data-p="calme">Classe au travail</button>
+      <button class="btn" data-p="bavardage">Bavardage</button>
+      <button class="btn" data-p="agitation">Agitation</button>
+      <button class="btn" data-p="silence">Silence soudain</button>
+      <button class="btn" id="alarme">Alarme incendie</button>
+    </div>
+    <p class="etat" id="etat">État : en attente du premier clic</p>
+  </section>
+
+  <section class="bloc">
+    <h2>Bruitages ponctuels</h2>
+    <div class="rangee">
+      <button class="btn" disabled>Chaise (fichier à venir)</button>
+      <button class="btn" disabled>Rires (fichier à venir)</button>
+      <button class="btn" disabled>Sonnerie (fichier à venir)</button>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <h2>Réglages des couches</h2>
+    <div id="curseurs"></div>
+  </section>
+
+  <section class="bloc">
+    <h2>Scène test : menace en salle informatique</h2>
+    <div class="scene"><canvas id="cv"></canvas><div id="bulles"></div></div>
+    <div class="rangee" style="margin-top:10px">
+      <button class="btn petit" data-s="intro">Intro</button>
+      <button class="btn petit" data-s="A">Réponse A</button>
+      <button class="btn petit" data-s="B">Réponse B</button>
+      <button class="btn petit" data-s="C">Réponse C</button>
+      <button class="btn petit" data-s="D">Réponse D</button>
+    </div>
+    <p class="note">A, C et D font monter l'agitation ; B ramène le calme. Les petits bruitages (chaise, pas, porte) sont encore les sons 8 bits en attendant les fichiers.</p>
+  </section>
+</main>
+<script src="js/audio.js"></script>
+<script src="js/ambiance.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/situations.js"></script>
+<script>
+{
+  const etat = document.getElementById('etat');
+  const majEtat = () => { etat.textContent = 'État : ' + Ambiance.etat(); };
+  setInterval(majEtat, 500);
+
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    Audio8.ensure();
+    Ambiance.appliquer(b.dataset.p, b.dataset.p === 'silence' ? 0.08 : 0.6);
+    document.querySelectorAll('[data-p]').forEach(x => x.classList.toggle('actif', x === b));
+  });
+
+  let alarmeOn = false;
+  const bAlarme = document.getElementById('alarme');
+  bAlarme.onclick = () => {
+    Audio8.ensure();
+    alarmeOn = !alarmeOn;
+    Ambiance.alarme(alarmeOn);
+    bAlarme.classList.toggle('actif', alarmeOn);
+  };
+
+  const curseurs = [['calme', 'Calme'], ['bavardage', 'Bavardage'], ['agitation', 'Agitation'], ['general', 'Volume général']];
+  document.getElementById('curseurs').innerHTML = curseurs.map(c =>
+    '<label class="curseur"><span>' + c[1] + '</span><input type="range" min="0" max="150" step="5" value="100" data-c="' + c[0] + '"><span id="v-' + c[0] + '">100 %</span></label>').join('');
+  document.querySelectorAll('[data-c]').forEach(i => i.oninput = () => {
+    Ambiance.regler(i.dataset.c, i.value / 100);
+    document.getElementById('v-' + i.dataset.c).textContent = i.value + ' %';
+  });
+
+  const sit = SITUATIONS.find(s => s.id === 'menace-salle-info');
+  const scene = new Scene(document.getElementById('cv'), document.getElementById('bulles'));
+  scene.load(sit);
+  scene.play(sc => sit.intro(sc));
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
+    Audio8.ensure();
+    const k = b.dataset.s;
+    if (k === 'intro') scene.play(sc => sit.intro(sc));
+    else scene.play(sc => sit.issues[k].call(sit, sc));
+  });
+}
+</script>
+</body>
+</html>
