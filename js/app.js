@@ -164,7 +164,11 @@
       '<button class="btn petit" id="raz">Remettre la progression à zéro</button>';
     document.getElementById('retour').onclick = accueil;
     app.querySelectorAll('.lien').forEach(b => b.onclick = () => situation(b.dataset.id));
-    document.getElementById('raz').onclick = () => { if (confirm('Effacer toute ta progression ?')) { store.set('ens-progres', {}); bilan(); } };
+    const raz = document.getElementById('raz');
+    raz.onclick = () => {
+      if (raz.dataset.ok) { store.set('ens-progres', {}); bilan(); return; }
+      raz.dataset.ok = '1'; raz.textContent = 'Clique encore pour confirmer';
+    };
   }
 
   accueil();
