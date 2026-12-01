@@ -39,3 +39,9 @@ L'utilisateur ne règle que le bouton son. Le reste est piloté par les situatio
 - Après un choix, l'ambiance suit le verdict : pertinent → calme, acceptable → bavardage, à éviter → agitation. Pour une autre réaction, ajouter à la situation `ambiances: { A: 'silence_tendu', ... }`.
 - L'ambiance baisse quand un personnage parle, et un peu pendant la lecture et le choix.
 - En mode chrono, la tension sonore monte pendant les 15 dernières secondes.
+
+## Cours et Sources
+
+- `js/cours.js` : les 10 fiches de cours (de la plus simple à la plus précise) et la liste des textes officiels. Le contenu vient de `docs/veille-reglementaire.md` ; ce qui est encore en discussion va dans `enCours` (encadré « À vérifier »).
+- `js/visuels.js` : les schémas en SVG (établissements, acteurs, punitions et sanctions).
+- L'onglet Sources regroupe automatiquement les situations par source.

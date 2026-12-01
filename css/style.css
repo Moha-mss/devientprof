@@ -81,3 +81,55 @@ h2 { font-size: 18px; margin: 1.5rem 0 0.75rem; }
 .arefaire { padding-left: 18px; }
 .lien { font: inherit; background: none; border: none; color: var(--accent-fonce); text-decoration: underline; cursor: pointer; padding: 0; }
 #raz { margin-top: 1.5rem; }
+
+/* Onglets */
+.onglets { display: flex; gap: 6px; margin: 0 0 1rem; border-bottom: 2px solid var(--ligne); }
+.onglet { font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background: transparent; color: var(--doux); border: 2px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; padding: 6px 14px; margin-bottom: -2px; }
+.onglet.actif { background: var(--carte); color: var(--encre); border-color: var(--ligne); border-bottom: 2px solid var(--carte); }
+
+/* Cours */
+.cours { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: start; }
+.sommaire { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 12px; }
+.som { font: inherit; font-size: 14px; text-align: left; cursor: pointer; background: transparent; color: var(--encre); border: 2px solid transparent; border-radius: 6px; padding: 5px 8px; display: flex; gap: 8px; align-items: baseline; }
+.som:hover { background: #eef8f3; }
+.som.actif { background: var(--carte); border-color: var(--ligne); font-weight: 600; }
+.som-num { font-family: var(--pixel); font-weight: 700; color: var(--accent-fonce); min-width: 1.4em; }
+.fiche { background: var(--carte); border: 2px solid var(--ligne); border-radius: 8px; box-shadow: 4px 4px 0 var(--ligne); padding: 1rem 1.25rem; }
+.fiche-num { font-size: 13px; color: var(--doux); margin: 0; }
+.fiche-titre { font-size: 22px; margin: 0.25rem 0 0.75rem; }
+.fiche h3 { font-size: 16px; margin: 1.25rem 0 0.4rem; }
+.liste { padding-left: 20px; margin: 0; }
+.liste li { margin-bottom: 6px; font-size: 15px; }
+.essentiel, .encadre { border: 2px solid var(--ligne); border-radius: 6px; padding: 10px 14px; margin: 0 0 12px; }
+.essentiel { background: #e1f5ee; }
+.essentiel p { margin: 0; }
+.encadre-titre { font-weight: 700; font-size: 14px; margin: 0 0 4px !important; }
+.encadre ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.encadre.nouveau { background: #e6eefb; margin-top: 16px; }
+.encadre.averifier { background: var(--mid-bg); margin-top: 12px; }
+.visuel-cadre { margin: 12px 0 6px; }
+.visuel { width: 100%; height: auto; display: block; }
+.textes { padding-left: 20px; font-size: 14px; }
+.textes a { color: var(--accent-fonce); }
+.liees { margin-top: 14px; }
+.fiche-nav { margin-top: 14px; }
+@media (max-width: 700px) {
+  .cours { grid-template-columns: minmax(0, 1fr); }
+  .sommaire { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .som { white-space: nowrap; flex: 0 0 auto; }
+  .fiche { padding: 0.9rem; }
+}
+
+/* Sources */
+.filtres { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.filtre { font: inherit; font-size: 14px; cursor: pointer; background: var(--carte); color: var(--encre); border: 2px solid var(--ligne); border-radius: 999px; padding: 3px 12px; }
+.filtre.actif { background: var(--accent); color: #fff; }
+.source-bloc { background: var(--carte); border: 2px solid var(--ligne); border-radius: 6px; padding: 8px 12px; margin: 0 0 8px; }
+.source-bloc summary { display: flex; justify-content: space-between; gap: 12px; color: var(--encre); font-weight: 500; margin: 0; }
+.source-n { font-family: var(--pixel); font-weight: 700; flex: 0 0 auto; }
+.source-bloc ul { margin-top: 8px; }
+@media (max-width: 700px) {
+  .visuel-cadre { overflow-x: auto; margin-left: -0.9rem; margin-right: -0.9rem; padding: 0 0.9rem 6px; }
+  .visuel { min-width: 540px; }
+  .visuel-cadre::after { content: 'Fais glisser le schéma pour tout voir.'; display: block; font-size: 12px; color: var(--doux); }
+}

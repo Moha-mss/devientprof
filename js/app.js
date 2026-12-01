@@ -50,13 +50,14 @@
     }).join('');
     app.innerHTML =
       '<header class="haut"><h1 class="logo">En situation</h1><div class="haut-actions">' + boutonSon() +
-      '<button class="btn petit" id="prog">Ma progression</button></div></header>' +
+      '<button class="btn petit" id="prog">Ma progression</button></div></header>' + onglets('train') +
       '<p class="accroche">Entraîne-toi à réagir aux situations de classe, de la mise en route d\'un cours à l\'alarme incendie.</p>' +
       '<div class="barre-actions"><button class="btn principal" id="hasard">Situation au hasard</button>' +
       '<label class="chrono-opt"><input type="checkbox" id="chrono"' + (chronoOn() ? ' checked' : '') + '> Mode chrono (30 s par situation)</label></div>' +
       '<div class="grille">' + cartes + '</div>' +
       '<p class="note">Pas de son ? Vérifie le volume et, sur iPhone, le mode silencieux.</p>';
     brancherSon();
+    brancherOnglets();
     document.getElementById('prog').onclick = bilan;
     document.getElementById('chrono').onchange = e => store.set('ens-chrono', e.target.checked);
     document.getElementById('hasard').onclick = () => {
@@ -150,11 +151,98 @@
       '<p class="source">Source : ' + esc(sit.source) + '</p></details>' +
       '<div class="corr-actions"><button class="btn petit" id="rejouer">Rejouer la scène</button>' +
       (suiv ? '<button class="btn petit" id="suivante">Situation suivante</button>' : '') +
+      (ficheDe(sit) ? '<button class="btn petit" id="versCours">Fiche de cours : ' + esc(ficheDe(sit).titre) + '</button>' : '') +
       '<button class="btn petit" id="cats">Retour aux catégories</button></div></div>';
     document.getElementById('rejouer').onclick = () => situation(sit.id);
     document.getElementById('cats').onclick = accueil;
+    if (ficheDe(sit)) document.getElementById('versCours').onclick = () => cours(ficheDe(sit).id);
     if (suiv) document.getElementById('suivante').onclick = () => situation(suiv.id);
     document.getElementById('retourCorr').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+
+  // ---------------- Onglets ----------------
+  function onglets(actif) {
+    const o = [['train', "S'entraîner"], ['cours', 'Cours'], ['sources', 'Sources']];
+    return '<nav class="onglets" aria-label="Sections du site">' + o.map(x =>
+      '<button class="onglet' + (x[0] === actif ? ' actif' : '') + '" data-onglet="' + x[0] + '"' + (x[0] === actif ? ' aria-current="page"' : '') + '>' + x[1] + '</button>').join('') + '</nav>';
+  }
+  function brancherOnglets() {
+    app.querySelectorAll('[data-onglet]').forEach(b => b.onclick = () => {
+      const o = b.dataset.onglet;
+      if (o === 'train') accueil(); else if (o === 'cours') cours(); else sources();
+      window.scrollTo(0, 0);
+    });
+  }
+  function enTete(actif) {
+    return '<header class="haut"><h1 class="logo">En situation</h1><div class="haut-actions">' +
+      '<button class="btn petit" id="prog">Ma progression</button></div></header>' + onglets(actif);
+  }
+  function brancherEnTete() {
+    brancherOnglets();
+    document.getElementById('prog').onclick = bilan;
+  }
+  const ficheDe = sit => COURS.find(f => (f.cats || []).includes(sit.cat) || (f.liees || []).includes(sit.id));
+  const lienSit = s => '<li><button class="lien" data-sit="' + s.id + '">' + esc(s.titre) + '</button> <span class="discret">' + esc(catNom(s.cat)) + '</span></li>';
+  function brancherLiensSit() {
+    app.querySelectorAll('[data-sit]').forEach(b => b.onclick = () => { situation(b.dataset.sit); window.scrollTo(0, 0); });
+  }
+  const liens = t => '<ul class="textes">' + t.map(x => '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>').join('') + '</ul>';
+
+  // ---------------- Cours ----------------
+  function cours(id) {
+    nettoyer();
+    const i = Math.max(0, COURS.findIndex(f => f.id === id));
+    const f = COURS[i];
+    const liees = SITUATIONS.filter(s => (f.cats || []).includes(s.cat) || (f.liees || []).includes(s.id));
+    const encadre = (cls, titre, l) => l && l.length ? '<div class="encadre ' + cls + '"><p class="encadre-titre">' + titre + '</p><ul>' + l.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '';
+    const sommaire = COURS.map((c, k) => '<button class="som' + (k === i ? ' actif' : '') + '" data-fiche="' + c.id + '"><span class="som-num">' + (k + 1) + '</span>' + esc(c.titre) + '</button>').join('');
+    app.innerHTML = enTete('cours') +
+      '<div class="cours">' +
+      '<nav class="sommaire" aria-label="Fiches de cours">' + sommaire + '</nav>' +
+      '<article class="fiche">' +
+      '<p class="fiche-num">Fiche ' + (i + 1) + ' sur ' + COURS.length + ' · mise à jour : ' + COURS_MAJ + '</p>' +
+      '<h2 class="fiche-titre">' + esc(f.titre) + '</h2>' +
+      '<div class="essentiel"><p class="encadre-titre">L\'essentiel</p><p>' + esc(f.essentiel) + '</p></div>' +
+      (f.visuel ? '<div class="visuel-cadre">' + VISUELS[f.visuel]() + '</div>' : '') +
+      f.sections.map(sec => '<h3>' + esc(sec.t) + '</h3><ul class="liste">' + sec.l.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('') +
+      encadre('nouveau', 'Nouveau ces deux dernières années', f.nouveau) +
+      encadre('averifier', 'À vérifier : en cours d\'évolution', f.enCours) +
+      '<h3>Textes de référence</h3>' + liens(f.textes) +
+      (liees.length ? '<details class="liees"><summary>S\'entraîner : ' + liees.length + ' situation' + (liees.length > 1 ? 's' : '') + ' liée' + (liees.length > 1 ? 's' : '') + '</summary><ul class="arefaire">' + liees.map(lienSit).join('') + '</ul></details>' : '') +
+      '<div class="corr-actions fiche-nav">' +
+      (i > 0 ? '<button class="btn petit" data-fiche="' + COURS[i - 1].id + '">Fiche précédente</button>' : '') +
+      (i < COURS.length - 1 ? '<button class="btn petit" data-fiche="' + COURS[i + 1].id + '">Fiche suivante : ' + esc(COURS[i + 1].titre) + '</button>' : '') +
+      '</div></article></div>';
+    brancherEnTete();
+    brancherLiensSit();
+    app.querySelectorAll('[data-fiche]').forEach(b => b.onclick = () => { cours(b.dataset.fiche); window.scrollTo(0, 0); });
+  }
+
+  // ---------------- Sources ----------------
+  function sources(filtre) {
+    nettoyer();
+    filtre = filtre || 'tout';
+    const groupes = {};
+    SITUATIONS.forEach(s => { (groupes[s.source] = groupes[s.source] || []).push(s); });
+    const estCree = src => /^Cas créé/.test(src);
+    const cles = Object.keys(groupes).filter(k => filtre === 'tout' || (filtre === 'cree' ? estCree(k) : !estCree(k)))
+      .sort((a, b) => (estCree(a) - estCree(b)) || groupes[b].length - groupes[a].length);
+    const nJury = SITUATIONS.filter(s => !estCree(s.source)).length;
+    const f = (id, nom) => '<button class="filtre' + (filtre === id ? ' actif' : '') + '" data-filtre="' + id + '">' + nom + '</button>';
+    app.innerHTML = enTete('sources') +
+      '<p class="accroche">D\'où viennent les ' + SITUATIONS.length + ' situations : ' + nJury + ' sont tirées ou adaptées des rapports de jury et des sujets officiels des concours, ' + (SITUATIONS.length - nJury) + ' ont été créées et vérifiées avec la veille réglementaire.</p>' +
+      '<div class="filtres">' + f('tout', 'Toutes') + f('jury', 'Rapports de jury et concours') + f('cree', 'Cas créés') + '</div>' +
+      cles.map(k => '<details class="source-bloc"><summary><span>' + esc(k) + '</span><span class="source-n">' + groupes[k].length + '</span></summary><ul class="arefaire">' + groupes[k].map(lienSit).join('') + '</ul></details>').join('') +
+      '<h2>Textes officiels cités</h2>' + liens(TEXTES_OFFICIELS) +
+      '<h2>Méthode</h2><ul class="liste">' +
+      '<li>Priorité aux sources officielles : Légifrance, Bulletin officiel, education.gouv.fr, Éduscol, IH2EF.</li>' +
+      '<li>Au moins deux sources concordantes par règle ; la presse sert seulement à repérer un changement.</li>' +
+      '<li>Ce qui est encore en discussion est signalé « À vérifier » dans les fiches de cours.</li>' +
+      '<li>Dernière vérification : ' + COURS_MAJ + '. À relire à chaque rentrée.</li></ul>';
+    brancherEnTete();
+    brancherLiensSit();
+    app.querySelectorAll('[data-filtre]').forEach(b => b.onclick = () => sources(b.dataset.filtre));
   }
 
   // ---------------- Bilan ----------------
