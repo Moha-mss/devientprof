@@ -337,7 +337,7 @@
       ],
       grille: {
         valeurs: 'Respect de la vie privée et du droit à l\'image, respect dû aux personnels.',
-        cadre: TEL + " ; droit à l'image (article 9 du Code civil) ; protection fonctionnelle accordée d'office en cas d'atteinte (plan de décembre 2024).",
+        cadre: TEL + " ; droit à l'image (article 9 du Code civil) ; protection fonctionnelle, accordable sans demande quand les faits sont établis (plan de décembre 2024).",
         immediat: 'Rester calme, faire cesser, appliquer le règlement intérieur.',
         moyen: 'Entretien, CPE, famille ; vérifier une éventuelle diffusion et la signaler.',
         acteurs: 'CPE, chef d\'établissement, famille.',

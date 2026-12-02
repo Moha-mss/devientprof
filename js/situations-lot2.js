@@ -443,7 +443,7 @@
       ],
       grille: {
         valeurs: 'Laïcité, distinction entre savoir et croire, protection des personnels.',
-        cadre: "Programme d'histoire (étude des faits religieux) ; " + CHARTE12 + " ; protection fonctionnelle accordée d'office en cas de menace (plan de décembre 2024).",
+        cadre: "Programme d'histoire (étude des faits religieux) ; " + CHARTE12 + " ; protection fonctionnelle, accordable sans demande quand les faits sont établis (plan de décembre 2024).",
         immediat: 'Informer la direction.',
         moyen: 'Rencontre avec le parent, appui de l\'équipe académique Valeurs de la République si besoin.',
         acteurs: 'Chef d\'établissement, inspecteur d\'histoire-géographie, équipe académique Valeurs de la République.',

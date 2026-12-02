@@ -9,7 +9,7 @@
   const LOI2005 = "loi du 11 février 2005 pour l'égalité des droits et des chances des personnes handicapées";
   const PLANS = 'plans d\'accompagnement : PAP (troubles des apprentissages), PPS (handicap reconnu par la MDPH), PAI (santé), PPRE (difficultés scolaires)';
   const COORD = "accompagnement organisé par un coordonnateur (PIAL ou PAS selon les territoires, réforme en cours)";
-  const PROTF = "protection fonctionnelle accordée d'office aux personnels victimes de menaces ou de violences (plan pour la tranquillité scolaire, décembre 2024)";
+  const PROTF = "protection fonctionnelle des personnels victimes de menaces ou de violences, que l'administration peut accorder sans attendre une demande quand les faits sont établis (plan pour la tranquillité scolaire, décembre 2024)";
   const PFMP = "convention de stage et annexe pédagogique ; PFMP gratifiées ; bureau des entreprises dans chaque lycée professionnel";
 
   const lot = [
@@ -576,7 +576,7 @@
       ],
       grille: {
         valeurs: 'Cohérence éducative, travail d\'équipe.',
-        cadre: "Les sanctions relèvent du chef d'établissement ou du conseil de discipline (article R511-13 du Code de l'éducation) ; mesure de responsabilisation (20 heures au plus).",
+        cadre: "Les sanctions relèvent du chef d'établissement ou du conseil de discipline (article R511-13 du Code de l'éducation) ; mesure de responsabilisation (modalités revues par le décret du 16 juillet 2026).",
         immediat: 'Différer la discussion, à l\'écart de l\'élève.',
         moyen: 'Échange sur les faits, acceptation de la décision, suivi de l\'élève.',
         acteurs: 'CPE, chef d\'établissement.',
@@ -702,7 +702,7 @@
       texte: "Lors de la rencontre parents-professeurs, un père s'énerve en entendant tes remarques sur son fils. Il se lève, hausse le ton et te menace : « Faites attention à vous. »",
       choix: [
         { k: 'A', v: 'pertinent', t: "Tu restes calme, tu mets fin à l'entretien en proposant de le reprendre plus tard avec la direction, tu ne restes pas seul et tu sollicites un collègue ou un membre de la direction ; tu rapportes ensuite les faits par écrit au chef d'établissement.",
-          fb: "Ta sécurité passe d'abord : mettre fin à l'échange, ne pas rester seul, alerter. La menace doit être signalée : la protection fonctionnelle peut être accordée d'office, et une plainte est possible." },
+          fb: "Ta sécurité passe d'abord : mettre fin à l'échange, ne pas rester seul, alerter. La menace doit être signalée : la protection fonctionnelle peut être accordée, et une plainte est possible." },
         { k: 'B', v: 'eviter', t: 'Tu réponds sur le même ton.',
           fb: "L'escalade augmente le risque et peut te mettre en difficulté." },
         { k: 'C', v: 'eviter', t: 'Tu continues l\'entretien comme si de rien n\'était.',

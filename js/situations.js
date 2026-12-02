@@ -36,7 +36,7 @@ const SITUATIONS = [
     ],
     grille: {
       valeurs: "Respect d'autrui, autorité légitime du professeur, droit de tous les élèves à apprendre dans le calme.",
-      cadre: "Règlement intérieur ; circulaire du 27 mai 2014 sur les punitions et sanctions (distinction entre note et comportement) ; article R421-10 du Code de l'éducation (procédure disciplinaire obligatoire en cas de violence verbale envers un personnel) ; protection fonctionnelle accordée d'office, même sans demande (plan pour la tranquillité scolaire, note de service du 4 décembre 2024).",
+      cadre: "Règlement intérieur ; circulaire du 27 mai 2014 sur les punitions et sanctions (distinction entre note et comportement) ; article R421-10 du Code de l'éducation (procédure disciplinaire obligatoire en cas de violence verbale envers un personnel) ; protection fonctionnelle, que l'administration peut accorder sans attendre une demande quand les faits sont établis (plan pour la tranquillité scolaire, note de service du 4 décembre 2024).",
       immediat: "Calme, mise à distance de l'élève, reprise du cours.",
       moyen: "Rapport d'incident le jour même, entretien à froid avec l'élève en présence du CPE ou du professeur principal, information de la famille.",
       acteurs: "CPE, chef d'établissement, professeur principal, famille.",

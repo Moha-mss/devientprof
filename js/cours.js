@@ -141,6 +141,9 @@ const COURS = [
       "L'élève a le droit de se taire pendant la procédure disciplinaire (décision du Conseil constitutionnel du 26 juin 2024).",
       "Depuis 2023, la procédure peut viser un harcèlement commis contre un élève d'un autre établissement."
     ],
+    enCours: [
+      "Trois textes de 2026 touchent la discipline : le décret du 28 mai 2026 sur la procédure disciplinaire des élèves, le décret du 16 juillet 2026 qui modifie les modalités de la mesure de responsabilisation (pour les faits commis depuis la rentrée 2026) et le décret du 28 juillet 2026 sur la protection de la communauté éducative. Leur contenu détaillé est à vérifier sur Légifrance."
+    ],
     textes: [['Éduscol, les procédures disciplinaires', 'https://eduscol.education.gouv.fr/5043/les-procedures-disciplinaires'], ['BO du 29 mai 2014, punitions et sanctions', 'https://www.education.gouv.fr/bo/14/Hebdo22/MENE1406107C.htm'], ['IH2EF, procédures disciplinaires', 'https://www.ih2ef.gouv.fr/node/6762']],
     cats: ['gestion']
   },
@@ -153,7 +156,7 @@ const COURS = [
         "Abaya et qamis : interdits depuis la note de service du 31 août 2023, ce que le Conseil d'État a jugé conforme à la loi le 27 septembre 2024.",
         'Les personnels sont soumis à une stricte neutralité, dans leur tenue comme dans leurs propos.',
         "Les contenus d'enseignement ne se négocient pas : un élève ne peut pas refuser un cours ou une activité au nom de ses convictions.",
-        "Parents accompagnateurs de sortie : ils ne sont pas soumis par principe à la neutralité religieuse (Conseil d'État, 2013), mais des restrictions sont possibles en cas de prosélytisme ou de trouble au fonctionnement du service."
+        "Parents accompagnateurs de sortie : ils ne sont pas soumis par principe à la neutralité religieuse (Conseil d'État, 2013), mais des restrictions sont possibles en cas de prosélytisme ou de trouble au fonctionnement du service, et une exigence de neutralité peut s'appliquer quand un parent participe directement à une activité d'enseignement en classe."
       ] },
       { t: 'Que faire face à une atteinte', l: [
         'Rappeler le cadre calmement, sans humilier, en expliquant le sens de la règle.',
@@ -217,7 +220,7 @@ const COURS = [
       { t: 'Les alertes', l: [
         "Incendie : évacuer tout de suite, sans affaires, porte fermée sans être verrouillée, liste d'élèves en main, appel au point de rassemblement.",
         "PPMS unifié depuis la circulaire du 8 juin 2023 : un seul plan pour les risques majeurs et l'intrusion. Postures : évacuation, mise à l'abri, s'échapper ou se cacher.",
-        'Deux exercices PPMS par an, distincts des exercices incendie.',
+        'Deux exercices PPMS par an (l\'un en début d\'année, l\'autre plus tard dans l\'année), distincts des exercices incendie.',
         'Intrusion : verrouiller, éteindre, s\'éloigner des portes et fenêtres, silence, téléphones en silencieux, attendre les consignes.'
       ] },
       { t: 'Au quotidien', l: [
@@ -255,7 +258,7 @@ const COURS = [
       ] }
     ],
     enCours: [
-      "Les pôles d'appui à la scolarité (PAS) remplacent peu à peu les PIAL depuis la circulaire du 1er septembre 2025, mais le Parlement a refusé deux fois d'inscrire leur généralisation dans la loi. Selon les départements, on trouve donc des PIAL ou des PAS."
+      "Les pôles d'appui à la scolarité (PAS) remplacent peu à peu les PIAL depuis la circulaire du 1er septembre 2025 : près de 500 à la rentrée 2025, dans 81 départements, et environ 1 000 de plus annoncés pour la rentrée 2026. Le Parlement a pourtant refusé, en juillet 2025 puis en mai 2026, d'inscrire leur généralisation dans la loi. Selon les territoires, on trouve donc des PIAL ou des PAS."
     ],
     textes: [['BO du 4 septembre 2025, pôles d\'appui à la scolarité', 'https://www.education.gouv.fr/bo/2025/Hebdo33/MENE2520651C']],
     cats: ['inclusion', 'sante']
@@ -269,11 +272,11 @@ const COURS = [
         "Rencontres sur rendez-vous, dans l'établissement ; pas d'échange sur un élève devant d'autres personnes.",
         "Les parents élisent des représentants au conseil d'administration et assistent au conseil de classe par leurs délégués.",
         "Un message agressif ne se traite pas à chaud : informer la direction et proposer un rendez-vous cadré.",
-        "Menaces ou violences envers un personnel : signalement à la direction ; depuis décembre 2024, la protection fonctionnelle est accordée d'office, avec un accompagnement pour porter plainte."
+        "Menaces ou violences envers un personnel : signalement à la direction ; depuis décembre 2024, l'administration peut accorder la protection fonctionnelle sans attendre une demande quand les faits sont établis, avec un accompagnement pour porter plainte."
       ] },
       { t: 'Stages et entreprise', l: [
         "Collège : stage d'observation en 3e, avec une convention.",
-        'Lycée professionnel : PFMP prévues par le diplôme, avec une convention et une annexe pédagogique qui fixe les activités ; elles sont gratifiées par l\'État (de 50 à 100 euros par semaine selon le niveau).',
+        'Lycée professionnel : PFMP prévues par le diplôme, avec une convention et une annexe pédagogique qui fixe les activités ; elles sont gratifiées par l\'État : 50 euros par semaine en seconde pro et en 1re année de CAP, 75 euros en première pro et en 2e année de CAP, 100 euros en terminale pro.',
         "Chaque lycée professionnel a un bureau des entreprises qui aide à trouver des stages ; la recherche ne repose pas sur le seul élève.",
         "Le professeur suit l'élève et visite l'entreprise ; si les activités ne respectent pas la convention, l'établissement intervient."
       ] },
@@ -286,7 +289,7 @@ const COURS = [
       'Bac professionnel : à partir de la session 2027, les épreuves écrites reviennent à la mi-juin.'
     ],
     enCours: [
-      "Le parcours de fin de terminale en bac professionnel est remanié à la rentrée 2026 ; les sources ne concordent pas encore sur sa forme exacte.",
+      "Terminale bac pro, rentrée 2026 : un parcours personnalisé avec du soutien tout au long de l'année et deux semaines au choix, préparation à l'insertion professionnelle ou à la poursuite d'études, organisées par chaque établissement. Détails à confirmer sur Éduscol.",
       "Le stage de seconde générale et technologique (deux semaines en juin, mis en place en 2024) : vérifier ses modalités pour l'année en cours.",
       "La proposition de loi « protéger l'école » prévoit d'inscrire dans la loi l'automaticité de la protection fonctionnelle. Adoption définitive non confirmée."
     ],

@@ -53,3 +53,12 @@ L'utilisateur ne règle que le bouton son. Le reste est piloté par les situatio
 - `js/flash.js` : questions flash « Qui contacter ? ».
 - Mode oral de concours, filtre « J'enseigne », options de confort (animations, texte plus grand, sous-titres des sons) : dans `js/app.js`.
 - Décors disponibles : salle_classe, salle_classe2, salle_classe3, salle_info, cuisine, salon, cdi, labo, atelier, refectoire, couloir, cour, infirmerie, bureau, salle_profs, gymnase, musee, entreprise.
+
+## Interface « Devient prof » (2 décembre 2026)
+
+- Bandeau « Devient prof », en-tête, menu, fil d'Ariane, réglages regroupés (son, animations, texte, sous-titres, chrono), pied de page avec la mention d'outil indépendant.
+- Palette vérifiée (contraste d'au moins 4,5:1) et police libre Source Sans 3 hébergée dans `polices/` (licence SIL OFL).
+- Accueil : reprise de l'entraînement avec progression, carnet d'erreurs, trois façons de s'entraîner, thèmes, page « Ce qui a changé ».
+- `js/glossaire.js` : définitions des sigles au survol, au toucher ou au clavier.
+- Impression des fiches de cours (une fiche ou toutes), avec une feuille de style d'impression.
+- Accessibilité : lien d'évitement, focus visible, scènes doublées d'un texte pour les lecteurs d'écran, correction annoncée, réponses verrouillées après le choix.

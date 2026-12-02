@@ -126,7 +126,7 @@ R('eleve-filme', { d: 'salle_classe3', c: [
   ['e', "Tu lui demandes calmement de te remettre son téléphone et tu appelles toi-même sa famille le soir pour qu'elle supprime la vidéo.", "Tu sautes le CPE et la direction, qui doivent décider des suites si une vidéo a été prise ou diffusée."]
 ], r: { A: ['Range ton téléphone.', 'OK, OK.'], B: ['Donne. Je supprime la vidéo.', 'Vous avez pas le droit !'], C: ['Ton téléphone, s\'il te plaît. On en parle après.', 'Bon...'], D: ['J\'appellerai tes parents ce soir.', 'Pfff.'] },
   suite: { t: "Le lendemain, un collègue te dit qu'une courte vidéo de ton cours circule sur un réseau social. Que fais-tu ?", c: [
-    ['p', "Tu en informes le chef d'établissement le jour même : il peut engager une procédure, demander le retrait, et tu bénéficies de la protection fonctionnelle.", "La diffusion d'images d'un personnel relève de la direction ; la protection fonctionnelle est accordée d'office depuis décembre 2024."],
+    ['p', "Tu en informes le chef d'établissement le jour même : il peut engager une procédure, demander le retrait, et tu bénéficies de la protection fonctionnelle.", "La diffusion d'images d'un personnel relève de la direction ; la protection fonctionnelle peut être accordée, y compris sans demande quand les faits sont établis."],
     ['e', "Tu demandes à l'élève de retirer la vidéo et tu considères l'affaire close s'il le fait.", "Le retrait ne suffit pas : la diffusion doit être signalée pour qu'une suite soit donnée et que tu sois protégé."],
     ['a', "Tu en parles au CPE et tu attends de voir si la vidéo prend de l'ampleur avant d'aller plus loin.", "Le CPE est un bon relais, mais c'est le chef d'établissement qui doit être saisi, sans attendre."]
   ] } });

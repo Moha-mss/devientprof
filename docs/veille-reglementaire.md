@@ -138,3 +138,14 @@ Sources : [IH2EF, CESCE (maj mars 2026)](https://www.ih2ef.gouv.fr/node/1017) ·
 | 70, 71 PPMS | PPMS unifié depuis 2023. |
 | 90, 92 AESH | Mentionner PIAL ou PAS selon les territoires, sans trancher. |
 | 106 à 108 PFMP | Gratification confirmée ; calendrier de terminale à revérifier. |
+
+## Mise à jour du 2 décembre 2026 (relecture croisée)
+
+- Sanctions : le décret n° 2026-637 du 16 juillet 2026 modifie l'article R511-13 sur les modalités de la mesure de responsabilisation, pour les faits commis à partir de la rentrée 2026. Deux autres textes touchent la discipline : le décret n° 2026-414 du 28 mai 2026 (procédure disciplinaire des élèves) et un décret du 28 juillet 2026 relatif à la protection de la communauté éducative. Contenu détaillé à vérifier sur Légifrance ; le site signale ces textes « à vérifier » et ne mentionne plus le plafond de 20 heures.
+- Protection fonctionnelle : l'administration peut l'accorder sans attendre une demande quand les faits sont établis ; elle n'est pas automatique. Formulations « accordée d'office » corrigées sur tout le site.
+- Grève (second degré) : pas de déclaration individuelle préalable, mais un préavis syndical est nécessaire.
+- Parents accompagnateurs : une exigence de neutralité peut s'appliquer quand un parent participe directement à une activité d'enseignement en classe.
+- PFMP : 50 euros par semaine (seconde pro, 1re année de CAP), 75 euros (première pro, 2e année de CAP), 100 euros (terminale pro).
+- PAS : près de 500 à la rentrée 2025 dans 81 départements, environ 1 000 de plus annoncés pour la rentrée 2026 ; généralisation refusée par le Parlement en juillet 2025 puis en mai 2026.
+- Terminale bac pro (rentrée 2026) : parcours personnalisé avec soutien et deux semaines au choix (insertion professionnelle ou poursuite d'études) ; détails à confirmer sur Éduscol.
+- Sources des nouvelles situations à venir : rapport du jury du CAPES externe SVT 2025 (liste des sujets d'entretien en annexe, à partir de la page 224) et rapport du jury CPE 2025 (section 4.2.1).

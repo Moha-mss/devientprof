@@ -64,7 +64,7 @@ CATEGORIES.push({ id: 'deontologie', nom: "Déontologie de l'enseignant" });
       ]),
       grille: {
         valeurs: 'Neutralité, droit de grève.',
-        cadre: "Droit de grève reconnu aux fonctionnaires ; dans le second degré, pas de déclaration préalable individuelle d'intention de grève (contrairement au premier degré) ; neutralité devant les élèves.",
+        cadre: "Droit de grève reconnu aux fonctionnaires ; dans le second degré, pas de déclaration préalable individuelle d'intention de grève (contrairement au premier degré), mais la grève doit être couverte par un préavis déposé par un syndicat ; neutralité devant les élèves.",
         immediat: 'Réponse neutre et factuelle.', moyen: 'L\'établissement organise l\'accueil et informe les familles.',
         acteurs: 'Chef d\'établissement, vie scolaire.', prevention: 'Séparer clairement ses opinions de son rôle devant la classe.'
       },
