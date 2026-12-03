@@ -1,4 +1,4 @@
-/* Devient prof : style sobre, inspiré des sites institutionnels sans reprendre leurs éléments réservés.
+/* Devient prof : couleurs des sites publics (bleu France, rouge Marianne), sans logo, police ni mention réservés à l'État.
    Palette vérifiée : tous les couples texte / fond utilisés dépassent un contraste de 4,5:1. */
 @font-face {
   font-family: 'Source Sans 3';
@@ -8,21 +8,21 @@
   font-display: swap;
 }
 :root {
-  --bleu: #1B4965;
-  --bleu-survol: #143a51;
-  --bleu-clair: #EBF3F9;
-  --bordeaux: #A62639;
-  --fond: #F4F6F8;
+  --bleu: #000091;
+  --bleu-survol: #1212FF;
+  --bleu-clair: #F5F5FE;
+  --bordeaux: #E1000F;
+  --fond: #F6F6F6;
   --carte: #FFFFFF;
-  --encre: #1E293B;
-  --doux: #5B6673;
-  --bord: #D6DEE6;
+  --encre: #161616;
+  --doux: #3A3A3A;
+  --bord: #DDDDDD;
   --focus: #FFBF47;
-  --ok: #1E6B45; --ok-bg: #E7F4EC;
-  --mid: #8A5300; --mid-bg: #FEF3C7;
-  --ko: #B42318; --ko-bg: #FDECEA;
+  --ok: #18753C; --ok-bg: #B8FEC9;
+  --mid: #B34000; --mid-bg: #FFF4E5;
+  --ko: #CE0500; --ko-bg: #FFE9E6;
   --pixel: 'Courier New', ui-monospace, monospace;
-  --rayon: 8px;
+  --rayon: 0;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 12px; }
@@ -35,7 +35,7 @@ body { margin: 0; background: var(--fond); color: var(--encre); font: 17px/1.55 
 .skip:focus { left: 8px; top: 8px; }
 
 /* Bandeau du haut */
-.bandeau-marque { background: var(--bleu); color: #fff; text-align: center; padding: 10px 16px; border-bottom: 4px solid var(--bordeaux); }
+.bandeau-marque { background: var(--bleu); color: #fff; text-align: center; padding: 10px 16px; }
 .bandeau-marque span { font-weight: 700; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; }
 
 .page { max-width: 1000px; margin: 0 auto; padding: 0 1rem 2.5rem; }
@@ -103,7 +103,7 @@ h2 { font-size: 22px; margin: 1.75rem 0 0.75rem; color: var(--encre); }
 
 /* Cartes */
 .grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.carte { font: inherit; text-align: left; cursor: pointer; background: var(--carte); color: var(--encre); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, box-shadow .15s; }
+.carte { font: inherit; text-align: left; cursor: pointer; background: var(--carte); color: var(--encre); border: 1px solid var(--bord); border-bottom: 3px solid var(--bleu); border-radius: var(--rayon); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, box-shadow .15s; }
 .carte:hover:not(.vide) { border-color: var(--bleu); box-shadow: 0 2px 8px rgba(0, 0, 0, .10); }
 .carte.vide { cursor: default; opacity: .6; }
 .carte-icone { width: 32px; height: 32px; image-rendering: pixelated; }

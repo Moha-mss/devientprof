@@ -39,7 +39,7 @@ const VISUELS = (() => {
     s += fleche(280, 128, 102, 164) + fleche(280, 128, 280, 164) + fleche(280, 128, 458, 164);
     // Trois lycées
     const col = [
-      { x: 20, fill: '#EBF3F9', bat: '#c9d8f2', t: ['LYCÉE GÉNÉRAL', 'ET TECHNO (LGT)'], l: ['2nde générale et techno', '1re', 'Terminale'], fin: ['→ bac général', '   ou technologique'] },
+      { x: 20, fill: '#F5F5FE', bat: '#c9d8f2', t: ['LYCÉE GÉNÉRAL', 'ET TECHNO (LGT)'], l: ['2nde générale et techno', '1re', 'Terminale'], fin: ['→ bac général', '   ou technologique'] },
       { x: 198, fill: '#E7F4EC', bat: '#b9e3d2', t: ['LYCÉE', 'PROFESSIONNEL (LP)'], l: ['2nde pro (famille de métiers)', '1re pro', 'Terminale pro'], fin: ['→ bac pro (3 ans), ou CAP', '   (2 ans) ; PFMP en entreprise'] },
       { x: 376, fill: '#f3e8f8', bat: '#dcc6e8', t: ['EREA ou LEA', 'ENS. ADAPTÉ'], l: ['grande difficulté scolaire', 'ou sociale, handicap', 'internat fréquent'], fin: ['→ surtout des CAP'] }
     ];
@@ -68,7 +68,7 @@ const VISUELS = (() => {
     });
     const groupes = [
       { x: 20, y: 124, fill: '#E7F4EC', col: '#1d9e75', t: 'PÉDAGOGIE', l: [['Professeurs', 'enseignent, évaluent, éduquent'], ['Professeur principal', 'suivi de la classe, orientation'], ['Professeur documentaliste', 'CDI, éducation aux médias'], ['DDFPT (voie pro, techno)', 'ateliers, PFMP, sécurité']] },
-      { x: 290, y: 124, fill: '#EBF3F9', col: '#3a6fc4', t: 'VIE SCOLAIRE', l: [['CPE', 'suivi éducatif, absences, climat'], ['AED', 'surveillance, accompagnement'], ['Délégués élèves', 'porte-parole de la classe']] },
+      { x: 290, y: 124, fill: '#F5F5FE', col: '#3a6fc4', t: 'VIE SCOLAIRE', l: [['CPE', 'suivi éducatif, absences, climat'], ['AED', 'surveillance, accompagnement'], ['Délégués élèves', 'porte-parole de la classe']] },
       { x: 20, y: 312, fill: '#FDECEA', col: '#c0392b', t: 'SANTÉ ET SOCIAL', l: [['Infirmier', 'soins, écoute, PAI'], ['Médecin scolaire', 'PAI, PAP, avis médicaux'], ['Assistant social', 'aides, protection de l\'enfance'], ['Psychologue de l\'EN', 'orientation, difficultés']] },
       { x: 290, y: 312, fill: '#f3e8f8', col: '#8e44ad', t: 'INCLUSION', l: [['AESH', 'accompagne un ou des élèves'], ['Enseignant référent', 'suit le PPS, réunit l\'ESS'], ['Coordonnateur ULIS', 'élèves de l\'ULIS'], ['Coordonnateur PIAL ou PAS', 'organise l\'accompagnement']] }
     ];
@@ -80,7 +80,7 @@ const VISUELS = (() => {
       });
     });
     // Élève au centre
-    s += R(222, 290, 116, 24, '#1B4965', { rx: 4, stroke: false }) + T(280, 306, 'L\'ÉLÈVE', { anchor: 'middle', bold: true, fill: '#fff', mono: true });
+    s += R(222, 290, 116, 24, '#000091', { rx: 4, stroke: false }) + T(280, 306, 'L\'ÉLÈVE', { anchor: 'middle', bold: true, fill: '#fff', mono: true });
     // Partenaires
     s += boite(20, 494, 520, 50, '#FEF3C7') + T(34, 514, 'AUTOUR', { bold: true, mono: true, size: 13 });
     s += T(110, 514, 'Familles · agents de la collectivité (accueil, entretien, cantine)', { size: 11 });
@@ -90,7 +90,7 @@ const VISUELS = (() => {
 
   function sanctions() {
     let s = '';
-    s += boite(20, 10, 210, 300, '#EBF3F9') + T(32, 32, 'PUNITIONS', { bold: true, mono: true, size: 14 });
+    s += boite(20, 10, 210, 300, '#F5F5FE') + T(32, 32, 'PUNITIONS', { bold: true, mono: true, size: 14 });
     s += T(32, 50, 'tout personnel', { size: 11, fill: '#6b6558' }) + T(32, 64, '(pour les manquements mineurs)', { size: 11, fill: '#6b6558' });
     ['Excuse orale ou écrite', 'Mot dans le carnet', 'Devoir supplémentaire', 'Retenue', 'Exclusion ponctuelle'].forEach((p, i) => {
       s += perso(32, 80 + i * 36, '#3a6fc4') + T(50, 93 + i * 36, p, { size: 11.5 });
