@@ -149,3 +149,10 @@ Sources : [IH2EF, CESCE (maj mars 2026)](https://www.ih2ef.gouv.fr/node/1017) ·
 - PAS : près de 500 à la rentrée 2025 dans 81 départements, environ 1 000 de plus annoncés pour la rentrée 2026 ; généralisation refusée par le Parlement en juillet 2025 puis en mai 2026.
 - Terminale bac pro (rentrée 2026) : parcours personnalisé avec soutien et deux semaines au choix (insertion professionnelle ou poursuite d'études) ; détails à confirmer sur Éduscol.
 - Sources des nouvelles situations à venir : rapport du jury du CAPES externe SVT 2025 (liste des sujets d'entretien en annexe, à partir de la page 224) et rapport du jury CPE 2025 (section 4.2.1).
+
+## Mise à jour du 3 décembre 2026 (décrets discipline vérifiés)
+
+- Décret n° 2026-637 du 16 juillet 2026 (JO du 18 juillet), vérifié sur Légifrance : modifie R511-13. Accord de l'élève ou des représentants légaux requis seulement si la mesure de responsabilisation a lieu hors temps scolaire ; possible dans un autre établissement ; en alternative à une exclusion temporaire, possible en partie pendant les heures de cours, après engagement écrit de l'élève. Faits commis depuis la rentrée 2026. Le texte consulté ne mentionne pas de durée : le site n'en donne pas.
+- Décret n° 2026-414 du 28 mai 2026 (JO du 30 mai), Légifrance : composition resserrée de la commission académique d'appel ; fin de la rescolarisation par le CNED après exclusion définitive. Rentrée 2026.
+- Décret n° 2026-687 du 28 juillet 2026 (JO du 29 juillet) relatif à la protection de la communauté éducative : dans le second degré, le chef d'établissement saisit le DASEN, qui peut affecter l'élève dans un autre établissement quand un membre de sa famille fait peser un risque caractérisé sur un personnel ou trouble gravement le fonctionnement ; suspension conservatoire d'accès de 5 jours au plus. Sources : service-public.gouv.fr, FO FNEC, Banque des territoires ; texte Légifrance non lu directement.
+- Les mentions « à vérifier » sur ces trois textes sont retirées de la fiche Punitions et sanctions.

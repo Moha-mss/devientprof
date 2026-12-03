@@ -50,6 +50,7 @@ L'utilisateur ne règle que le bouton son. Le reste est piloté par les situatio
 
 - `js/revisions-a.js`, `-b.js`, `-c.js` : réponses réécrites (quatre réponses proches qui ne diffèrent que par l'acteur, le moment, le circuit ou le geste), décors, et étapes « Et ensuite ? » (`suite`). `js/revisions-d.js` raccourcit les bonnes réponses pour qu'elles ne se repèrent pas à leur longueur. L'ordre des réponses est mélangé à chaque affichage.
 - `js/situations-lot6.js` : catégorie « Déontologie de l'enseignant ».
+- `js/situations-lot7.js` : 15 situations de vie scolaire tirées du rapport du jury CAPES externe SVT 2025 (reformulées).
 - `js/flash.js` : questions flash « Qui contacter ? ».
 - Mode oral de concours, filtre « J'enseigne », options de confort (animations, texte plus grand, sous-titres des sons) : dans `js/app.js`.
 - Décors disponibles : salle_classe, salle_classe2, salle_classe3, salle_info, cuisine, salon, cdi, labo, atelier, refectoire, couloir, cour, infirmerie, bureau, salle_profs, gymnase, musee, entreprise.

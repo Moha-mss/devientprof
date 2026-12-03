@@ -115,5 +115,20 @@ const RACCOURCIS = {
   'collegue-humiliant': "Tu lui en parles en privé et, si cela continue, tu informes la direction.",
   'cumul-activite': "Tu fais une demande écrite d'autorisation de cumul avant de commencer.",
   'messages-eleve-majeur': "Tu poses la limite par une réponse brève et professionnelle et tu informes la direction.",
-  'absence-maladie': "Tu préviens l'établissement dès que possible et tu envoies ton arrêt dans les délais."
+  'absence-maladie': "Tu préviens l'établissement dès que possible et tu envoies ton arrêt dans les délais.",
+  'main-dans-la-main': "Tu refuses : ils ne font rien d'interdit, et tu restes attentif aux moqueries.",
+  'ecchymoses-bras': "Tu restes discret et tu informes le jour même la direction et l'infirmière, par écrit.",
+  'claque-fesses-couloir': "Tu arrêtes la scène, tu nommes l'interdit, tu vas voir la victime et tu fais un rapport.",
+  'malades-voyage': "Un adulte s'occupe des malades, le groupe reste encadré, tu appelles le 112 et le chef d'établissement.",
+  'photo-vestiaire': "Tu l'accompagnes au CPE et tu préviens la direction, sans regarder la photo.",
+  'bombes-peinture': "Tu notes leur description et l'heure, et tu préviens tout de suite la vie scolaire.",
+  'cannabis-voyage': "Tu confisques, tu vérifies leur état, tu les surveilles et tu appelles le chef d'établissement.",
+  'voyage-fils-pas-fille': "Tu écoutes ses craintes et tu lui présentes l'encadrement prévu, avec le CPE.",
+  'affiche-antivaccin': "Tu ne relaies pas et tu en parles avec ton collègue.",
+  'interroge-que-garcons': "Tu recueilles des faits précis, puis tu en parles avec ton collègue.",
+  'marche-climat': "Tu refuses et tu proposes un projet au lycée avec le CVL.",
+  'article-collegue': "Tu préviens ton collègue et la direction, et tu gardes une capture de la page.",
+  'bandeau-sortie': "Tu leur parles à part, sans présumer, et la direction décide si elles refusent.",
+  'violence-filmee': "Tu fais cesser les coups, tu protèges la victime et tu fais un rapport.",
+  'zero-bavardage': "Tu en parles avec ton collègue : la note ne sanctionne pas un comportement."
 };

@@ -139,10 +139,10 @@ const COURS = [
     ],
     nouveau: [
       "L'élève a le droit de se taire pendant la procédure disciplinaire (décision du Conseil constitutionnel du 26 juin 2024).",
-      "Depuis 2023, la procédure peut viser un harcèlement commis contre un élève d'un autre établissement."
-    ],
-    enCours: [
-      "Trois textes de 2026 touchent la discipline : le décret du 28 mai 2026 sur la procédure disciplinaire des élèves, le décret du 16 juillet 2026 qui modifie les modalités de la mesure de responsabilisation (pour les faits commis depuis la rentrée 2026) et le décret du 28 juillet 2026 sur la protection de la communauté éducative. Leur contenu détaillé est à vérifier sur Légifrance."
+      "Depuis 2023, la procédure peut viser un harcèlement commis contre un élève d'un autre établissement.",
+      "Mesure de responsabilisation (décret n° 2026-637 du 16 juillet 2026, faits commis depuis la rentrée 2026) : l'accord de l'élève ou de ses représentants légaux n'est demandé que si elle a lieu hors du temps scolaire ; elle peut se faire dans un autre établissement ; quand elle remplace une exclusion temporaire, elle peut se dérouler en partie pendant les cours, après un engagement écrit de l'élève.",
+      "Procédure disciplinaire (décret n° 2026-414 du 28 mai 2026, rentrée 2026) : la commission académique d'appel est resserrée, et l'inscription au CNED n'est plus une voie de rescolarisation après une exclusion définitive.",
+      "Protection de la communauté éducative (décret n° 2026-687 du 28 juillet 2026) : si le comportement d'un membre de la famille d'un élève fait peser un risque caractérisé sur la sécurité ou la santé d'un personnel, ou trouble gravement le fonctionnement de l'établissement, le chef d'établissement peut saisir le DASEN, qui peut affecter l'élève dans un autre établissement. Pendant la procédure, l'accès de l'élève ou du parent concerné peut être suspendu cinq jours au plus."
     ],
     textes: [['Éduscol, les procédures disciplinaires', 'https://eduscol.education.gouv.fr/5043/les-procedures-disciplinaires'], ['BO du 29 mai 2014, punitions et sanctions', 'https://www.education.gouv.fr/bo/14/Hebdo22/MENE1406107C.htm'], ['IH2EF, procédures disciplinaires', 'https://www.ih2ef.gouv.fr/node/6762']],
     cats: ['gestion']
